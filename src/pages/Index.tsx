@@ -1,3 +1,4 @@
+import { Seo } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -59,10 +60,18 @@ const fadeUp = {
 const Index = () => {
   return (
     <div>
+      <Seo title="Home" description="SSL INFRAA - Reliable Infrastructure Execution for Roads, Earthwork & Civil Projects" />
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center">
+      <section className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="Infrastructure construction site with excavators" className="w-full h-full object-cover" />
+          <motion.img 
+            initial={{ scale: 1.1, opacity: 0 }} 
+            animate={{ scale: 1, opacity: 1 }} 
+            transition={{ duration: 1.5, ease: "easeOut" }}
+            src={heroImg} 
+            alt="Infrastructure construction site with excavators" 
+            className="w-full h-full object-cover" 
+          />
           <div className="absolute inset-0 hero-overlay" />
         </div>
         <div className="relative container mx-auto px-4 pt-24">

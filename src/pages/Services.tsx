@@ -1,3 +1,4 @@
+import { Seo } from "@/components/Seo";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
 import { Link } from "react-router-dom";
@@ -56,6 +57,7 @@ const fadeUp = {
 
 const Services = () => (
   <div>
+    <Seo title="Our Services" description="Comprehensive infrastructure contracting services from earthwork to road construction." />
     <section className="relative h-[50vh] min-h-[350px] flex items-center bg-navy-gradient">
       <div className="container mx-auto px-4 pt-20">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>

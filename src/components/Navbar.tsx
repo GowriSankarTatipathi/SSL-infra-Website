@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Mail } from "lucide-react";
 import logo from "@/assets/elephant-logo.png";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -65,6 +66,7 @@ const Navbar = () => {
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
+          <ThemeToggle />
           <a href="mailto:sslinfraa999@gmail.com">
             <Button variant="copper" size="sm" className="gap-2">
               <Mail className="w-4 h-4" />

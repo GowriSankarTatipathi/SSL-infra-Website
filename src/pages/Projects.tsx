@@ -1,6 +1,8 @@
+import { Seo } from "@/components/Seo";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { MapPin, Calendar, Building2 } from "lucide-react";
 import projectEarthwork from "@/assets/project-earthwork.jpg";
 import projectSubgrade from "@/assets/project-subgrade.jpg";
@@ -25,6 +27,7 @@ const Projects = () => {
 
   return (
     <div>
+      <Seo title="Projects Portfolio" description="A track record of delivering results for India's leading infrastructure companies." />
       <section className="relative h-[50vh] min-h-[350px] flex items-center bg-navy-gradient">
         <div className="container mx-auto px-4 pt-20">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
@@ -57,33 +60,39 @@ const Projects = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filtered.map((project, i) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-                className="bg-card border border-border rounded-lg overflow-hidden hover:border-copper/40 hover:shadow-lg transition-all"
-              >
-                <div className="h-56 overflow-hidden">
-                  <img src={project.image} alt={project.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="px-2 py-1 text-xs font-heading font-bold bg-copper/10 text-copper rounded">{project.type}</span>
-                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                      <Calendar className="w-3 h-3" /> {project.year}
-                    </span>
-                  </div>
-                  <h3 className="font-heading font-bold text-lg text-foreground mb-1">{project.title}</h3>
-                  <div className="flex items-center gap-1 text-sm text-copper mb-2">
-                    <Building2 className="w-3 h-3" /> {project.client}
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-3">{project.scope}</p>
-                  <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <MapPin className="w-3 h-3" /> {project.location}
-                  </div>
-                </div>
-              </motion.div>
+              <Dialog key={project.title}>
+                <DialogTrigger asChild>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                    className="bg-card border border-border rounded-lg overflow-hidden hover:border-copper/40 hover:shadow-lg transition-all cursor-pointer"
+                  >
+                    <div className="h-56 overflow-hidden">
+                      <img src={project.image} alt={project.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center gap-3 mb-3">
+                        <span className="px-2 py-1 text-xs font-heading font-bold bg-copper/10 text-copper rounded">{project.type}</span>
+                        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                          <Calendar className="w-3 h-3" /> {project.year}
+                        </span>
+                      </div>
+                      <h3 className="font-heading font-bold text-lg text-foreground mb-1">{project.title}</h3>
+                      <div className="flex items-center gap-1 text-sm text-copper mb-2">
+                        <Building2 className="w-3 h-3" /> {project.client}
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-3">{project.scope}</p>
+                      <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <MapPin className="w-3 h-3" /> {project.location}
+                      </div>
+                    </div>
+                  </motion.div>
+                </DialogTrigger>
+                <DialogContent className="max-w-4xl p-1 bg-transparent border-none shadow-none">
+                  <img src={project.image} alt={project.title} className="w-full h-auto rounded-md" />
+                </DialogContent>
+              </Dialog>
             ))}
           </div>
         </div>

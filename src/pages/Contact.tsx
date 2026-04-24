@@ -1,3 +1,4 @@
+import { Seo } from "@/components/Seo";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
@@ -10,15 +11,53 @@ import { useToast } from "@/hooks/use-toast";
 const Contact = () => {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", email: "", requirement: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ title: "Message Sent!", description: "We'll get back to you shortly." });
-    setForm({ name: "", email: "", requirement: "", message: "" });
+    setIsSubmitting(true);
+    
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      toast({ title: "Mock Message Sent!", description: "Add VITE_WEB3FORMS_ACCESS_KEY to .env to enable real emails." });
+      setForm({ name: "", email: "", requirement: "", message: "" });
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: form.name,
+          email: form.email,
+          requirement: form.requirement,
+          message: form.message,
+        }),
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        toast({ title: "Message Sent!", description: "We'll get back to you shortly." });
+        setForm({ name: "", email: "", requirement: "", message: "" });
+      } else {
+        toast({ variant: "destructive", title: "Error", description: data.message });
+      }
+    } catch (err) {
+      toast({ variant: "destructive", title: "Error", description: "Something went wrong. Please try again later." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div>
+      <Seo title="Contact Us" description="Get a quote for your project requirement. Earthwork, Road formation, and Civil Projects." />
       <section className="relative h-[50vh] min-h-[350px] flex items-center bg-navy-gradient">
         <div className="container mx-auto px-4 pt-20">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
@@ -97,8 +136,8 @@ const Contact = () => {
                     <label className="text-sm font-heading font-semibold text-foreground mb-1 block">Message</label>
                     <Textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us about your project..." rows={4} />
                   </div>
-                  <Button type="submit" variant="copper" size="lg" className="w-full gap-2">
-                    <Send className="w-4 h-4" /> Send Message
+                  <Button type="submit" variant="copper" size="lg" className="w-full gap-2" disabled={isSubmitting}>
+                    <Send className="w-4 h-4" /> {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
               </div>

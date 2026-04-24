@@ -1,3 +1,4 @@
+import { Seo } from "@/components/Seo";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
 import aboutImg from "@/assets/about-hero.jpg";
@@ -16,9 +17,9 @@ const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.5 } }),
 };
-
 const About = () => (
   <div>
+    <Seo title="About Us" description="Building Since 2016. Learn about SSL INFRAA's history and values." />
     <section className="relative h-[60vh] min-h-[400px] flex items-center">
       <div className="absolute inset-0">
         <img src={aboutImg} alt="Excavation work" className="w-full h-full object-cover" />
